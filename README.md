@@ -182,6 +182,32 @@ Two things to know:
 Run `:verbose tmap <C-h>` to check which mapping is active and where it
 was set.
 
+## Using it with vim-kitty-navigator
+
+[vim-kitty-navigator](https://github.com/knubie/vim-kitty-navigator)
+moves between Neovim windows and kitty windows with `<C-h/j/k/l>`. It
+only maps these keys in normal mode, so inside the agent terminal they
+go to the agent.
+
+First follow its README to set up `kitty.conf`: the key mappings and
+remote control are both required. Then map the keys in terminal mode.
+With lazy.nvim:
+
+```lua
+{
+  'knubie/vim-kitty-navigator',
+  config = function()
+    vim.keymap.set('t', '<C-h>', '<Cmd>KittyNavigateLeft<CR>')
+    vim.keymap.set('t', '<C-j>', '<Cmd>KittyNavigateDown<CR>')
+    vim.keymap.set('t', '<C-k>', '<Cmd>KittyNavigateUp<CR>')
+    vim.keymap.set('t', '<C-l>', '<Cmd>KittyNavigateRight<CR>')
+  end,
+}
+```
+
+As with vim-tmux-navigator, these keys no longer reach the agent, and
+coming back to the agent window puts you in normal mode.
+
 ## Testing
 
 The tests run in headless Neovim with no user config:
